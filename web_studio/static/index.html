@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>IELTS Studio · Ruang Latihan</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke isi</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><img src="/mark.svg" alt="" width="36" height="36"><span>IELTS Studio<small>RUANG LATIHAN</small></span></div>
+      <nav aria-label="Navigasi utama"><button type="button" id="nav-coach" aria-current="page">Coach</button><button type="button" id="nav-progress">Progres</button><button type="button" id="nav-history">Riwayat</button><button type="button" id="nav-settings">Pengaturan</button></nav>
+      <span class="offline"><span aria-hidden="true"></span> Tutor · Mode lokal</span>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <div id="demo" class="demo" hidden><strong>Mode demo</strong> · <span id="demo-date"></span>. Database terpisah; gunakan data sintetis.</div>
+    <div id="alert" class="alert" role="alert" hidden></div>
+    <div id="progress" role="status" class="sr-only"></div>
+    <p id="loading">Memuat studio lokal…</p>
+    <section id="coach-view" hidden aria-labelledby="coach-title">
+      <div class="intro"><p class="eyebrow">01 <span></span> COACH</p><h1 id="coach-title" tabindex="-1">Satu tugas sekarang.</h1><p class="subtitle">Kerjakan → tinjau satu perbaikan → konfirmasi → lanjut di sesi berikutnya.</p></div>
+      <div class="coach-layout">
+        <article class="card task-card">
+          <div class="task-meta"><span class="tag" id="task-code">QW1</span><span id="task-length">Writing · 10 menit</span></div>
+          <h2 id="task-title" lang="en">Subject–verb agreement</h2>
+          <p id="why"></p>
+          <p id="finish-criteria" class="small muted" hidden></p>
+          <div id="coach-next-session" class="next-session" hidden></div>
+          <p id="prompt-home" class="prompt" lang="en"></p>
+          <button id="start" type="button" class="primary">Mulai QW1 <span aria-hidden="true">→</span></button>
+        </article>
+        <aside class="card side-card" aria-label="Konteks sesi">
+          <p class="eyebrow">KONTEKS SESI</p>
+          <dl><dt>Tanggal studi</dt><dd id="study-date"></dd><dt>Fase latihan</dt><dd id="phase"></dd><dt>Fokus Coach</dt><dd id="coach-focus"></dd></dl>
+          <button id="coach-settings" type="button" class="secondary">Ubah fokus</button>
+          <p class="small muted scope-note">Rute lokal: Reading dan Writing. AI live tidak aktif; Listening dan Speaking belum dinilai di paket ini.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="attempt-view" hidden aria-labelledby="attempt-title">
+      <div class="intro"><p class="eyebrow">02 <span></span> DRAF LOKAL</p><h1 id="attempt-title" tabindex="-1">Tulis jawabanmu.</h1><p class="subtitle" id="attempt-meta"></p></div>
+      <article class="card flow-card">
+        <p id="prompt-attempt" class="prompt" lang="en"></p>
+        <div id="essay-data" hidden lang="en"></div>
+        <form id="attempt-form">
+          <div id="reading-timer"></div>
+          <div id="writing-input"><label for="answer">Jawaban asli</label><p id="answer-hint" class="small muted">Tulis satu kalimat per baris dalam bahasa Inggris, dengan titik di akhir. Cara ini membantu pemeriksaan lokal yang terbatas.</p>
+          <textarea id="answer" name="answer" rows="6" maxlength="6000" aria-describedby="answer-hint" lang="en" spellcheck="false" autocomplete="off" required></textarea></div>
+          <div id="reading-workspace" hidden></div>
+          <div id="writing-timer"><div class="timer" id="session-timer"><output id="timer-display" aria-live="off" aria-label="Durasi timer">00:00</output><button class="secondary" type="button" id="timer-toggle">Mulai timer</button></div></div>
+          <label for="seconds">Waktu aktual (detik)</label><input id="seconds" name="seconds" type="number" min="1" max="36000" step="1" inputmode="numeric" aria-describedby="time-hint" required>
+          <p id="time-hint" class="small muted">Mulai sebelum membaca. Klik Catat waktu saat selesai, atau isi durasi yang benar-benar terukur. Timer hanya berlaku di tab ini.</p>
+          <div id="transfer-input" hidden><label class="checkbox" for="independent"><input type="checkbox" id="independent"> Ini jawaban pertama saya untuk prompt ini, tanpa catatan atau bantuan.</label><p class="small muted">Opsional. Hanya jawaban asli pada prompt baru yang dapat menjadi bukti transfer.</p></div>
+          <div class="actions"><button class="primary" type="submit">Kirim untuk ditinjau <span aria-hidden="true">→</span></button><button class="secondary" type="button" id="save-draft">Simpan draf</button><button class="plain" type="button" id="skip-draft">Lewati</button></div>
+          <p id="draft-status" class="small muted" role="status">Draf disimpan otomatis saat mengetik. Tunggu status tersimpan sebelum menutup tab.</p>
+        </form>
+      </article>
+    </section>
+    <section id="pending-view" hidden aria-labelledby="pending-title">
+      <div class="intro"><p class="eyebrow">03 <span></span> EVALUASI TERTUNDA</p><h1 id="pending-title" tabindex="-1">Jawaban tersimpan.</h1><p class="subtitle" id="pending-reason" role="status"></p></div>
+      <article class="card flow-card">
+        <p id="pending-meta"></p>
+        <details><summary>Jawaban asli</summary><p class="preserve" id="pending-answer" lang="en"></p></details>
+        <div class="actions"><button class="primary" type="button" id="retry-evaluation">Coba evaluasi lagi</button><button class="secondary" type="button" id="skip-pending">Tutup sesi tanpa evaluasi</button></div>
+        <p class="small muted">Menutup sesi membatalkan antrean dan menyimpan jawaban di database, tanpa menambah Riwayat atau bukti.</p>
+      </article>
+    </section>
+    <section id="review-view" hidden aria-labelledby="review-title">
+      <div class="intro"><p class="eyebrow">03 <span></span> HASIL · BELUM DIKONFIRMASI</p><h1 id="review-title" tabindex="-1">Umpan balik latihan.</h1><p class="subtitle" id="result-meta"></p></div>
+      <div class="review-layout">
+        <article class="card flow-card">
+          <div id="feedback"></div>
+          <details id="original-block"><summary>Jawaban asli</summary><p class="preserve" id="original" lang="en"></p></details>
+          <form id="edit-form">
+            <div id="repair-input">
+              <label id="repair-label" for="repair">Perbaikan pada prompt yang sama (opsional)</label>
+              <p class="small muted" id="repair-hint">Tulis ulang hanya kalimat yang dikoreksi. Perbaikan bukan bukti transfer.</p>
+              <textarea rows="2" id="repair" maxlength="6000" lang="en" spellcheck="false"></textarea>
+              <div class="actions"><button class="secondary" type="button" id="accept-fix" hidden>Terima koreksi ini</button><button class="secondary" type="button" id="try-repair" hidden>Perbaiki prompt ini (bukan transfer)</button></div>
+            </div>
+            <label for="review-seconds">Waktu aktual (detik)</label><input type="number" id="review-seconds" min="1" max="36000" step="1" inputmode="numeric" required>
+            <details id="manual"><summary>Tambah atau ubah umpan balik manual</summary>
+              <p class="small muted">Catatan manual menggantikan pemeriksaan lokal pada proposal ini. Tidak menambah bukti transfer.</p>
+              <div id="essay-criterion" hidden><label for="criterion">Kriteria catatan Writing</label><select id="criterion"></select></div>
+              <label for="quote">Satu kutipan persis dari jawaban asli</label><textarea rows="2" id="quote" maxlength="300" lang="en" spellcheck="false"></textarea>
+              <label for="note">Satu catatan atau koreksi</label><textarea rows="2" id="note" maxlength="500" lang="en" spellcheck="false"></textarea>
+            </details>
+            <button class="secondary" type="submit" id="save-edit">Perbarui proposal</button>
+          </form>
+        </article>
+        <article class="card proposal flow-card">
+          <p class="eyebrow">PENYIMPANAN LOKAL</p><h2>Yang akan disimpan</h2><dl id="changes"></dl>
+          <p id="review-status" class="small muted" aria-live="polite"></p>
+          <button id="new-prompt" type="button" class="secondary" hidden>Konfirmasi dan lihat prompt baru</button>
+          <div class="actions"><button id="confirm" type="button" class="primary">Konfirmasi lokal <span aria-hidden="true">→</span></button><button id="skip-review" type="button" class="plain">Lewati</button></div>
+        </article>
+      </div>
+    </section>
+    <section id="history-view" hidden aria-labelledby="history-title">
+      <div class="intro"><p class="eyebrow">04 <span></span> RIWAYAT</p><h1 id="history-title" tabindex="-1">Riwayat latihan.</h1><p class="subtitle">Hanya percobaan yang dikonfirmasi di aplikasi ini.</p></div>
+      <div id="guided-finish" class="card next-session" hidden></div>
+      <div class="coach-layout">
+        <article class="card flow-card"><div class="filters"><label for="history-search">Cari riwayat<input id="history-search" type="search" placeholder="ID tugas, tanggal, atau teks"></label><label for="history-skill">Skill<select id="history-skill"><option value="">Semua</option><option>Writing</option><option>Reading</option></select></label></div><div id="history"></div><button class="secondary" type="button" id="next-coach" hidden>Lihat tugas lanjutan</button></article>
+        <aside class="card side-card"><p class="eyebrow">BUKTI G-01</p><div id="rule"></div><p class="small muted">Bukti transfer dihitung setelah hari kesalahan terakhir. Angka ini bukan band atau tingkat penguasaan.</p></aside>
+      </div>
+    </section>
+    <section id="progress-view" hidden aria-labelledby="progress-title">
+      <div class="intro"><p class="eyebrow">05 <span></span> PROGRES</p><h1 id="progress-title" tabindex="-1">Bukti latihan.</h1><p class="subtitle">Hanya hasil yang kamu konfirmasi. Aktivitas bukan bukti kenaikan band.</p></div>
+      <div class="coach-layout">
+        <article class="card"><h2>Progres per skill</h2><dl id="progress-skills"></dl><p class="small muted">Kesiapan IELTS: belum terukur. Set pendek dan cek G-01 tidak mewakili ujian lengkap.</p></article>
+        <aside class="card side-card"><h2>Prioritas dan tinjauan</h2><dl id="progress-today"></dl><button id="progress-coach" type="button" class="primary">Buka Coach</button></aside>
+      </div>
+    </section>
+    <section id="settings-view" hidden aria-labelledby="settings-title">
+      <div class="intro"><p class="eyebrow">06 <span></span> PENGATURAN</p><h1 id="settings-title" tabindex="-1">Studio lokal.</h1><p class="subtitle">Preferensi tersimpan di perangkat ini.</p></div>
+      <div class="coach-layout">
+        <article class="card"><h2>Preferensi</h2><form id="preferences">
+          <label for="theme">Tema</label><select id="theme"><option value="dark">Gelap</option><option value="light">Terang</option><option value="system">Ikuti sistem</option></select>
+          <label for="focus">Fokus Coach</label><select id="focus"><option value="Guided">Tutor · Pilihkan satu tugas</option><option value="Writing">Writing · QW1/G-01</option><option value="G-01">Grammar · G-01 dan bentuk kata</option><option value="R-01">Writing · R-01: kelompok dan mekanisme</option><option value="Task 1">Academic Writing · Task 1</option><option value="Task 2">Academic Writing · Task 2</option><option value="Reading">Reading Lab</option><option value="Headings">Reading · Matching Headings</option><option value="Auto">Latihan bebas · Writing lalu Reading</option></select>
+          <label for="target">Target band pribadi</label><select id="target"></select>
+          <label for="minutes">Target waktu harian</label><select id="minutes"><option>10</option><option>15</option><option>25</option><option>45</option><option>60</option></select>
+          <p class="small muted scope-note">Dalam menit. Ini target sesi, bukan penjadwalan otomatis atau perkiraan band.</p>
+          <button class="primary" type="submit">Simpan pengaturan</button><p id="settings-status" role="status" class="small muted scope-note"></p>
+        </form></article>
+        <aside class="card side-card"><h2>Data pribadi</h2><p>Unduh riwayat terkonfirmasi sebagai JSON. File dapat berisi jawaban pribadi; simpan secara lokal.</p><a class="secondary button-link" id="export" href="/api/export">Unduh riwayat JSON</a><p class="small muted scope-note">Untuk memulihkan aplikasi, cadangkan database sesuai panduan, bukan ekspor JSON.</p></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="shell foot">IELTS Studio Web <span>·</span> Latihan independen, bukan tes IELTS resmi.</footer>
+</body>
+</html>
